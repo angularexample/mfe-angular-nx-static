@@ -146,9 +146,9 @@ Note: Alternatively, share the project on GitHub. This will create a new reposit
 
 Use your IDE to add the `error.log` directory to the .gitignore file.
 
-## Add Nx Packages for Angular and React
+## Add Nx Packages
 
-You need the Nx packages for Angular and React.
+You need the Nx package for Angular.
 
 ### Add the Nx Package for Angular
 
@@ -158,19 +158,11 @@ You need the Nx packages for Angular and React.
 nx add @nx/angular
 ```
 
-### Add the Nx Package for React
-
-**NOTE:** The old package: `@nrwl/react` is deprecated.
-
-```
-nx add @nx/react
-```
-
 Commit and push the changes.
 
 ## Generate the Angular Host App and Two Remotes
 
-Use the Nx Angular Generator in `@nx/angular` to create the Angular host app with this command:
+Use the Nx Angular Generator in `@nx/angular` to create the Angular host app and two remotes with this command:
 
 ```
 nx g @nx/angular:host apps/host --remotes=remote1,remote2 --style=scss --e2eTestRunner=playwright --unitTestRunner=jest

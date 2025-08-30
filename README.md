@@ -89,9 +89,11 @@ JC may be available to work remotely and can be contacted at these links:
   * [Open the Workspace in Your IDE](#open-the-workspace-in-your-ide)
   * [Create a Git Repository](#create-a-git-repository)
   * [Add the error.log Directory to the .gitignore File](#add-the-errorlog-directory-to-the-gitignore-file)
-* [Add Nx Packages for Angular and React](#add-nx-packages-for-angular-and-react)
+* [Add Nx Packages](#add-nx-packages)
   * [Add the Nx Package for Angular](#add-the-nx-package-for-angular)
-  * [Add the Nx Package for React](#add-the-nx-package-for-react)
+  * [Fix the Nx Package Bugs](#fix-the-nx-package-bugs)
+    * [Fix the NPM Install Error Bug](#fix-the-npm-install-error-bug)
+    * [Fix the Nx Build Error Bug](#fix-the-nx-build-error-bug)
 * [Generate the Angular Host App and Two Remotes](#generate-the-angular-host-app-and-two-remotes)
   * [Commit and Push the Changes for the Angular Host App](#commit-and-push-the-changes-for-the-angular-host-app)
 * [Build and Run the Host Application](#build-and-run-the-host-application)
@@ -158,7 +160,55 @@ You need the Nx package for Angular.
 nx add @nx/angular
 ```
 
+### Fix the Nx Package Bugs
+
+At this time, there are two bugs in the Nx packages.
+You will need to change a few things in the `package.json` file to fix them.
+
+These bugs should be fixed in the next release of Nx.
+So you should first try to run the NPM Install and Nx Build commands before making these changes.
+
+#### Fix the NPM Install Error Bug
+
+If you get an error when you run `npm install` in the terminal window,
+you will need to change the `package.json` file, to lower the version of **jest**.
+
+Here is the Nx Issue:
+
+https://github.com/nrwl/nx/issues/32530
+
+In the `package.json` file, change the following lines to this:
+
+```
+"@types/jest": "^29.5.0",
+
+"jest": "^29.5.0",
+"jest-environment-jsdom": "^29.5.0",
+"jest-preset-angular": "~14.6.1",
+"jest-util": "^29.5.0",
+```
+
+#### Fix the Nx Build Error Bug
+
+If you get an error when you try to build or serve the project,
+you will need to change the `package.json` file, to add a package.
+
+Here is the Nx Issue:
+
+https://github.com/nrwl/nx/issues/32542
+
+Add this line to the `package.json` file, under the `devDependencies` section::
+
+```
+"@rspack/core": "1.4.11",
+```
+
+Delete the `node_modules` directory and the `package-lock.json` file.
+
+Run `npm install` again.
+
 Commit and push the changes.
+
 
 ## Generate the Angular Host App and Two Remotes
 
